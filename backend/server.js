@@ -1,9 +1,9 @@
 const http = require("node:http");
 
 const PORT = Number(process.env.PORT || 8787);
-const API_URL = process.env.AI_API_URL || "https://api.openai.com/v1/chat/completions";
-const API_KEY = process.env.AI_API_KEY;
-const MODEL = process.env.AI_MODEL;
+const API_URL = process.env.GEMINI_API_URL || process.env.AI_API_URL || "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions";
+const API_KEY = process.env.GEMINI_API_KEY || process.env.AI_API_KEY;
+const MODEL = process.env.GEMINI_MODEL || process.env.AI_MODEL || "gemini-2.5-flash";
 const MAX_BODY = 24 * 1024;
 const WINDOW_MS = 60_000;
 const MAX_REQUESTS = 20;
