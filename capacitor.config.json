@@ -1,7 +1,7 @@
 {
   "appId": "com.novaai.app",
   "appName": "Nova AI",
-  "webDir": ".",
+  "webDir": "www",
   "server": {
     "androidScheme": "https"
   },
