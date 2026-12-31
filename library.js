@@ -1,4 +1,4 @@
-// Nova AI story library: 25 Indian and original themes × 20 story paths = 500 playable story starters.
+// Nova AI story library: 25 Indian and original themes × 20 story paths = 500 playable kahani ke ideas.
 const novaThemes = [
 ["Ramayana: The Forest Years","Epic retelling","A journey through the forest tests courage, friendship and difficult choices."],
 ["Ramayana: Hanuman's Quest","Epic retelling","A devoted hero crosses great distances to bring hope."],
@@ -55,7 +55,7 @@ const novaStoryCatalog = novaThemes.flatMap((theme, ti) => novaPaths.map((path, 
 })));
 const libSearch=document.createElement("section");
 libSearch.id="library";libSearch.className="view";
-libSearch.innerHTML='<div class="page-title"><p class="eyebrow">500 STORY STARTERS</p><h1>Story Library</h1><p class="subtle">Indian epics, folklore, mysteries and original adventures. Pick a starting point, then shape the story with your choices.</p></div><input id="librarySearch" class="library-search" placeholder="Search stories or themes…" aria-label="Search stories"><div class="library-filters" id="libraryFilters"></div><p class="library-count" id="libraryCount"></p><div id="libraryGrid" class="library-grid"></div>';
+libSearch.innerHTML='<div class="page-title"><p class="eyebrow">500 STORY STARTERS</p><h1>Kahani Library</h1><p class="subtle">Indian epics, folklore, mysteries and original adventures. Ek idea chuno aur apne decisions se kahani ko aage badhao.</p></div><input id="librarySearch" class="library-search" placeholder="Kahani ya theme search karo…" aria-label="Search stories"><div class="library-filters" id="libraryFilters"></div><p class="library-count" id="libraryCount"></p><div id="libraryGrid" class="library-grid"></div>';
 document.querySelector("main").appendChild(libSearch);
 const nav=document.querySelector(".bottom-nav");
 const navButton=document.createElement("button");navButton.className="nav-item";navButton.dataset.view="library";navButton.innerHTML="<span>▤</span>Library";nav.appendChild(navButton);
@@ -66,7 +66,7 @@ function renderNovaLibrary(){
  const q=(document.querySelector("#librarySearch").value||"").toLowerCase();
  const found=novaStoryCatalog.filter(s=>(activeFilter==="All"||s.genre===activeFilter)&&[s.title,s.genre,s.premise].join(" ").toLowerCase().includes(q));
  document.querySelector("#libraryCount").textContent=found.length+" of "+novaStoryCatalog.length+" story starters";
- document.querySelector("#libraryGrid").innerHTML=found.slice(0,80).map(s=>'<article class="library-card"><small>'+s.genre+'</small><b>'+s.title+'</b><p>'+s.premise+'</p><button class="library-start" data-story="'+s.id+'">Use this story →</button></article>').join("")||'<p class="subtle">No matching stories. Try another search.</p>';
+ document.querySelector("#libraryGrid").innerHTML=found.slice(0,80).map(s=>'<article class="library-card"><small>'+s.genre+'</small><b>'+s.title+'</b><p>'+s.premise+'</p><button class="library-start" data-story="'+s.id+'">Is kahani se shuru karo →</button></article>').join("")||'<p class="subtle">Koi matching kahani nahi mili. Dusra search try karo.</p>';
  document.querySelectorAll("[data-story]").forEach(b=>b.addEventListener("click",()=>{
   const s=novaStoryCatalog.find(x=>x.id===b.dataset.story);
   document.querySelector("#storyTitle").value=s.title;
