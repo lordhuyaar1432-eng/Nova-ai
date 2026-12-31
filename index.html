@@ -48,7 +48,7 @@
         <div class="chat-head"><button class="back" data-view="discover">←</button><div id="chatAvatar" class="mini-avatar">A</div><div class="chat-person"><b id="chatName">Aria</b><small>AI character · Fictional</small></div><button class="dots" id="chatOptions">•••</button></div>
         <div id="messages" class="messages"></div>
         <form id="chatForm" class="composer"><input id="messageInput" autocomplete="off" placeholder="Message likho…" maxlength="1000"><button class="send" aria-label="Send">➤</button></form>
-        <p class="disclaimer">Demo mode: replies sample hain, live AI se connected nahi hain.</p>
+        <p class="disclaimer">Live AI chat ke liye backend connection zaroori hai.</p>
       </section>
 
       <section id="chats" class="view">
@@ -57,12 +57,12 @@
       </section>
 
       <section id="memory" class="view">
-        <div class="page-title"><p class="eyebrow">TUMHARI MEMORY</p><h1>Memory Center</h1><p class="subtle">Is demo ki memories isi browser mein save hoti hain. Kya save rahe, control tumhara hai.</p></div>
+        <div class="page-title"><p class="eyebrow">TUMHARI MEMORY</p><h1>Memory Center</h1><p class="subtle">Saved memories abhi isi device par rehti hain. Kya save rahe, control tumhara hai.</p></div>
         <div class="setting-row"><div><b>Automatic memory</b><small>Jo details tum add karna chaho, woh save hongi</small></div><label class="switch"><input id="autoMemory" type="checkbox" checked><span></span></label></div>
         <div class="section-heading"><h2>Saved memories</h2><button id="addMemory" class="text-button">+ Add karo</button></div>
         <div id="memoryList" class="list"></div>
         <button id="clearMemories" class="danger-outline">Saari demo memories delete karo</button>
-        <p class="notice">Privacy: messages aur memories server par nahi bheje jaate. Data sirf isi browser mein save hota hai.</p>
+        <p class="notice">Privacy: AI chat messages configured backend ko process karne ke liye bheje jaate hain. Memories abhi device par save hoti hain.</p>
       </section>
 
       <section id="studio" class="view">
@@ -79,7 +79,7 @@
       <section id="profile" class="view">
         <div class="page-title"><p class="eyebrow">PROFILE</p><h1>Settings</h1></div>
         <div class="panel"><h2>Nova AI demo</h2><p class="subtle">Original AI characters aur interactive storytelling app ka mobile prototype.</p><button class="text-button" data-view="memory">Manage memory →</button></div>
-        <div class="notice">AI characters fictional hain. Is prototype mein real AI replies, login, cloud sync ya publishing abhi available nahi hai.</div>
+        <div class="notice">AI characters fictional hain. Live AI ke liye backend hosting aur provider configuration abhi baaki hai.</div>
       </section>
     </main>
 
@@ -92,6 +92,7 @@
     </nav>
   </div>
   <div id="toast" class="toast" role="status"></div>
+  <script src="api-config.js"></script>
   <script src="app.js"></script>
   <script src="library.js"></script>
   <script>if ("serviceWorker" in navigator) window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));</script>
