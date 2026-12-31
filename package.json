@@ -4,8 +4,9 @@
   "private": true,
   "description": "Nova AI fictional character and story app",
   "scripts": {
-    "check": "node --check app.js && node --check library.js",
-    "android:sync": "cap sync android"
+    "check": "node --check app.js && node --check library.js && node --check scripts/prepare-web.js",
+    "android:sync": "cap sync android",
+    "prepare:web": "node scripts/prepare-web.js"
   },
   "dependencies": {
     "@capacitor/core": "^7.0.0"
