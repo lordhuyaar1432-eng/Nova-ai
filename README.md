@@ -41,9 +41,10 @@ A trusted backend, provider credentials stored as server-side secrets, privacy d
 AI characters are fictional. Keep generated interactions age-appropriate and clearly labelled as AI-generated.
 
 
-## Live AI backend (setup scaffold)
-- `backend/server.js` exposes `POST /api/chat` and calls an OpenAI-compatible chat-completions endpoint. The provider key stays on the server in `AI_API_KEY`; never place it in app files or GitHub commits.
-- Set server environment variables: `AI_API_KEY`, `AI_MODEL`, and optionally `AI_API_URL` (defaults to the OpenAI-compatible endpoint). Set `ALLOWED_ORIGIN` to the deployed app origin where possible.
-- Deploy the backend to a trusted Node.js host, then set the public endpoint in `api-config.js` as `window.NOVA_API_URL = "https://YOUR-BACKEND-HOST/api/chat";` and rebuild the Android app.
-- The app sends recent chat messages and the selected fictional character profile to that backend. Do not send private personal details. Review the provider's age, privacy, and billing terms with a parent/guardian before enabling a provider account.
-- This repository contains the backend code, but live AI is **not active** until a provider is chosen, the backend is deployed, and server-side environment variables are configured.
+## Live AI backend — Google Gemini
+- The backend uses Google's Gemini OpenAI-compatible Chat Completions endpoint: `https://generativelanguage.googleapis.com/v1beta/openai/chat/completions`.
+- Deploy `backend/server.js` on a trusted Node.js host (Node 20+), then set server environment variables `GEMINI_API_KEY` and optionally `GEMINI_MODEL` (default: `gemini-2.5-flash`). Optional endpoint override: `GEMINI_API_URL`.
+- Never put the Gemini API key in `app.js`, `api-config.js`, GitHub commits, or this chat. Keep it only in the hosting provider's secret environment-variable settings.
+- Set `window.NOVA_API_URL` in `api-config.js` to the deployed backend URL ending in `/api/chat`, then rebuild the Android APK.
+- The app sends recent chat messages and the selected fictional character profile to the backend. Avoid sending personal or sensitive information. Review provider age, privacy, and billing terms with a parent/guardian before enabling a provider account.
+- Backend source is prepared, but live AI is not active until a trusted backend is deployed and the server-side key is configured. The GitHub repository is public, so do not commit secrets.
