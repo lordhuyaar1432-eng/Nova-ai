@@ -1,0 +1,17 @@
+{
+  "name": "nova-ai",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Nova AI fictional character and story app",
+  "scripts": {
+    "check": "node --check app.js && node --check library.js",
+    "android:sync": "cap sync android"
+  },
+  "dependencies": {
+    "@capacitor/core": "^7.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.0.0",
+    "@capacitor/android": "^7.0.0"
+  }
+}
