@@ -39,3 +39,11 @@ The GitHub Pages workflow is included. The repository owner may need to enable P
 A trusted backend, provider credentials stored as server-side secrets, privacy disclosures, age-appropriate safety checks, and testing are required. Never put an API key in `app.js`, `index.html`, or any other client-side file, and do not share API keys in chat.
 
 AI characters are fictional. Keep generated interactions age-appropriate and clearly labelled as AI-generated.
+
+
+## Live AI backend (setup scaffold)
+- `backend/server.js` exposes `POST /api/chat` and calls an OpenAI-compatible chat-completions endpoint. The provider key stays on the server in `AI_API_KEY`; never place it in app files or GitHub commits.
+- Set server environment variables: `AI_API_KEY`, `AI_MODEL`, and optionally `AI_API_URL` (defaults to the OpenAI-compatible endpoint). Set `ALLOWED_ORIGIN` to the deployed app origin where possible.
+- Deploy the backend to a trusted Node.js host, then set the public endpoint in `api-config.js` as `window.NOVA_API_URL = "https://YOUR-BACKEND-HOST/api/chat";` and rebuild the Android app.
+- The app sends recent chat messages and the selected fictional character profile to that backend. Do not send private personal details. Review the provider's age, privacy, and billing terms with a parent/guardian before enabling a provider account.
+- This repository contains the backend code, but live AI is **not active** until a provider is chosen, the backend is deployed, and server-side environment variables are configured.
