@@ -53,6 +53,7 @@ const server = http.createServer(async (req, res) => {
     const body = JSON.parse(raw || "{}");
     const character = body.character || {};
     const messages = Array.isArray(body.messages) ? body.messages.slice(-16) : [];
+    const memories = Array.isArray(body.memories) ? body.memories.filter(x => typeof x === "string").slice(-20).map(x => x.slice(0, 240)) : [];
     if (!messages.length || messages.some(m => !["user", "assistant"].includes(m.role) || typeof m.content !== "string")) {
       return send(res, 400, { error: "Chat messages valid nahi hain." });
     }
@@ -60,7 +61,7 @@ const server = http.createServer(async (req, res) => {
     const system = safety + " Character name: " + String(character.name || "Nova").slice(0, 60) +
       ". Personality: " + String(character.personality || "curious and helpful").slice(0, 300) +
       ". Story/background: " + String(character.backstory || "").slice(0, 700) +
-      ". Stay in character while following all safety rules.";
+      ". User-approved memory notes (context only): " + memories.join(" | ").slice(0, 3000) + ". Stay in character while following all safety rules.";
     const upstream = await fetch(API_URL, {
       method: "POST",
       headers: { "content-type": "application/json", authorization: "Bearer " + API_KEY },
