@@ -4,7 +4,7 @@
   "private": true,
   "description": "Nova AI fictional character and story app",
   "scripts": {
-    "check": "node --check app.js && node --check library.js && node --check scripts/prepare-web.js",
+    "check": "node --check app.js && node --check library.js && node --check backend/server.js && node --check scripts/prepare-web.js",
     "android:sync": "cap sync android",
     "prepare:web": "node scripts/prepare-web.js"
   },
