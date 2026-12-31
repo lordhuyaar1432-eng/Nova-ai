@@ -1,88 +1,91 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-IN">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#11121d">\n  <meta name="description" content="Nova AI: Indian-inspired fictional characters, stories and a personal story library.">\n  <link rel="manifest" href="manifest.webmanifest">\n  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#11121d">
+  <meta name="description" content="Nova AI: Indian-inspired fictional characters, stories and a personal story library.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
   <title>Nova AI — Character Stories</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <div class="app-shell">
     <header class="topbar">
-      <div><div class="brand">✦ Nova AI</div><div class="subtle">Your world. Your stories.</div></div>
+      <div><div class="brand">✦ Nova AI</div><div class="subtle">Tumhari duniya. Tumhari kahaniyan.</div></div>
       <button class="avatar" aria-label="Open profile" data-view="memory">N</button>
     </header>
 
     <main>
       <section id="home" class="view active">
         <div class="hero">
-          <p class="eyebrow">A WORLD THAT REMEMBERS</p>
-          <h1>Meet characters.<br><span>Make stories.</span></h1>
-          <p>Start a conversation and see where your story goes.</p>
-          <button class="primary" data-view="discover">Explore characters →</button>
+          <p class="eyebrow">YAAD RAKHNE WALI STORY DUNIYA</p>
+          <h1>Characters se milo.<br><span>Apni kahani banao.</span></h1>
+          <p>Baat shuru karo aur dekho kahani kahan jaati hai.</p>
+          <button class="primary" data-view="discover">Characters explore karo →</button>
         </div>
-        <div class="section-heading"><h2>Continue your conversations</h2><button class="text-button" data-view="chats">See all</button></div>
+        <div class="section-heading"><h2>Apni chats continue karo</h2><button class="text-button" data-view="chats">Sab dekho</button></div>
         <div id="recentChats" class="horizontal-cards"></div>
-        <div class="section-heading"><h2>Made for your imagination</h2></div>
+        <div class="section-heading"><h2>Tumhari imagination ke liye</h2></div>
         <div class="feature-grid">
-          <article class="feature"><span>🧠</span><b>Memory Center</b><small>Review and manage saved details</small><button class="text-button" data-view="memory">Open memory</button></article>
-          <article class="feature"><span>📖</span><b>Story Studio</b><small>Build your own fictional worlds</small><button class="text-button" data-view="studio">Open studio</button></article>
+          <article class="feature"><span>🧠</span><b>Memory Center</b><small>Saved details dekho aur manage karo</small><button class="text-button" data-view="memory">Memory kholo</button></article>
+          <article class="feature"><span>📖</span><b>Story Studio</b><small>Apni fictional duniya banao</small><button class="text-button" data-view="studio">Studio kholo</button></article>
         </div>
       </section>
 
       <section id="discover" class="view">
-        <div class="page-title"><p class="eyebrow">DISCOVER</p><h1>Find your character</h1><p class="subtle">Choose a character to begin a fictional conversation.</p></div>
+        <div class="page-title"><p class="eyebrow">DISCOVER</p><h1>Apna character chuno</h1><p class="subtle">Fictional conversation ke liye character chuno.</p></div>
         <div id="characterGrid" class="character-grid"></div>
         <div class="panel">
-          <h2>Create a character</h2>
-          <p class="subtle">Generate a fictional identity with a name, personality and backstory.</p>
-          <button class="primary" id="createCharacter">✦ Generate character</button>
+          <h2>Naya character banao</h2>
+          <p class="subtle">Naam, personality aur backstory ke saath naya character banao.</p>
+          <button class="primary" id="createCharacter">✦ Character generate karo</button>
         </div>
       </section>
 
       <section id="chat" class="view">
         <div class="chat-head"><button class="back" data-view="discover">←</button><div id="chatAvatar" class="mini-avatar">A</div><div class="chat-person"><b id="chatName">Aria</b><small>AI character · Fictional</small></div><button class="dots" id="chatOptions">•••</button></div>
         <div id="messages" class="messages"></div>
-        <form id="chatForm" class="composer"><input id="messageInput" autocomplete="off" placeholder="Write a message…" maxlength="1000"><button class="send" aria-label="Send">➤</button></form>
-        <p class="disclaimer">Demo mode: replies are sample-generated, not connected to a live AI model.</p>
+        <form id="chatForm" class="composer"><input id="messageInput" autocomplete="off" placeholder="Message likho…" maxlength="1000"><button class="send" aria-label="Send">➤</button></form>
+        <p class="disclaimer">Demo mode: replies sample hain, live AI se connected nahi hain.</p>
       </section>
 
       <section id="chats" class="view">
-        <div class="page-title"><p class="eyebrow">YOUR HISTORY</p><h1>Conversations</h1></div>
+        <div class="page-title"><p class="eyebrow">YOUR HISTORY</p><h1>Chats</h1></div>
         <div id="allChats" class="list"></div>
       </section>
 
       <section id="memory" class="view">
-        <div class="page-title"><p class="eyebrow">PERSONAL CONTEXT</p><h1>Memory Center</h1><p class="subtle">This demo stores sample memories locally in this browser. You control what stays saved.</p></div>
-        <div class="setting-row"><div><b>Automatic memory</b><small>Save useful details you choose to add in this demo</small></div><label class="switch"><input id="autoMemory" type="checkbox" checked><span></span></label></div>
-        <div class="section-heading"><h2>Saved memories</h2><button id="addMemory" class="text-button">+ Add</button></div>
+        <div class="page-title"><p class="eyebrow">TUMHARI MEMORY</p><h1>Memory Center</h1><p class="subtle">Is demo ki memories isi browser mein save hoti hain. Kya save rahe, control tumhara hai.</p></div>
+        <div class="setting-row"><div><b>Automatic memory</b><small>Jo details tum add karna chaho, woh save hongi</small></div><label class="switch"><input id="autoMemory" type="checkbox" checked><span></span></label></div>
+        <div class="section-heading"><h2>Saved memories</h2><button id="addMemory" class="text-button">+ Add karo</button></div>
         <div id="memoryList" class="list"></div>
-        <button id="clearMemories" class="danger-outline">Delete all demo memories</button>
-        <p class="notice">Privacy note: this prototype does not send messages or memories to a server. Data is stored only in this browser's local storage.</p>
+        <button id="clearMemories" class="danger-outline">Saari demo memories delete karo</button>
+        <p class="notice">Privacy: messages aur memories server par nahi bheje jaate. Data sirf isi browser mein save hota hai.</p>
       </section>
 
       <section id="studio" class="view">
-        <div class="page-title"><p class="eyebrow">CREATE</p><h1>Story Studio</h1><p class="subtle">Sketch an original interactive story.</p></div>
+        <div class="page-title"><p class="eyebrow">BANAYEIN</p><h1>Story Studio</h1><p class="subtle">Apni interactive story ka idea banao.</p></div>
         <form id="storyForm" class="panel form-panel">
-          <label>Story title<input id="storyTitle" required maxlength="70" placeholder="The Lantern Beyond the Rain"></label>
+          <label>Story ka naam<input id="storyTitle" required maxlength="70" placeholder="The Lantern Beyond the Rain"></label>
           <label>Genre<select id="storyGenre"><option>Fantasy</option><option>Mystery</option><option>Adventure</option><option>Slice of life</option><option>Science fiction</option></select></label>
-          <label>Premise<textarea id="storyPremise" required maxlength="500" placeholder="A quiet town discovers a door that appears only at dusk…"></textarea></label>
-          <button class="primary">Save story idea</button>
+          <label>Story ka idea<textarea id="storyStory ka idea" required maxlength="500" placeholder="A quiet town discovers a door that appears only at dusk…"></textarea></label>
+          <button class="primary">Story idea save karo</button>
         </form>
-        <div class="section-heading"><h2>Your story ideas</h2></div><div id="storyList" class="list"></div>
+        <div class="section-heading"><h2>Tumhare story ideas</h2></div><div id="storyList" class="list"></div>
       </section>
 
       <section id="profile" class="view">
         <div class="page-title"><p class="eyebrow">PROFILE</p><h1>Settings</h1></div>
-        <div class="panel"><h2>Nova AI demo</h2><p class="subtle">A mobile-first UI prototype for an original AI character and interactive storytelling app.</p><button class="text-button" data-view="memory">Manage memory →</button></div>
-        <div class="notice">AI characters are fictional. This prototype does not provide real AI responses, account login, cloud sync, payments or publishing.</div>
+        <div class="panel"><h2>Nova AI demo</h2><p class="subtle">Original AI characters aur interactive storytelling app ka mobile prototype.</p><button class="text-button" data-view="memory">Manage memory →</button></div>
+        <div class="notice">AI characters fictional hain. Is prototype mein real AI replies, login, cloud sync ya publishing abhi available nahi hai.</div>
       </section>
     </main>
 
     <nav class="bottom-nav">
       <button class="nav-item selected" data-view="home"><span>⌂</span>Home</button>
-      <button class="nav-item" data-view="discover"><span>✧</span>Discover</button>
+      <button class="nav-item" data-view="discover"><span>✧</span>Explore</button>
       <button class="nav-item" data-view="chats"><span>▢</span>Chats</button>
       <button class="nav-item" data-view="studio"><span>✎</span>Studio</button>
       <button class="nav-item" data-view="memory"><span>◉</span>Memory</button>
@@ -90,6 +93,7 @@
   </div>
   <div id="toast" class="toast" role="status"></div>
   <script src="app.js"></script>
-  <script src="library.js"></script>\n  <script>if ("serviceWorker" in navigator) window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));</script>
+  <script src="library.js"></script>
+  <script>if ("serviceWorker" in navigator) window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));</script>
 </body>
 </html>
