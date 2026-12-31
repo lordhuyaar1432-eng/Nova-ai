@@ -9,11 +9,13 @@ This ZIP contains a mobile-first interactive UI prototype for an original AI cha
 
 ## Included
 - Dark-themed home and discover screens
-- Sample character gallery
+- Sample character gallery with generated character identities
+- Searchable Story Library with 500 story starters across Indian epics, folklore, mysteries and original genres
+- Story starters can be sent directly into Story Studio for editing
 - Demo chat UI with placeholder replies
 - Local conversation history
 - Memory Center with add, edit and delete controls
-- Story Studio for saving story ideas
+- Story Studio for creating and saving custom story ideas
 - Responsive bottom navigation
 
 ## Important limitations
