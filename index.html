@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#11121d">
+  <title>Nova AI — Character Stories</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div><div class="brand">✦ Nova AI</div><div class="subtle">Your world. Your stories.</div></div>
+      <button class="avatar" aria-label="Open profile" data-view="memory">N</button>
+    </header>
+
+    <main>
+      <section id="home" class="view active">
+        <div class="hero">
+          <p class="eyebrow">A WORLD THAT REMEMBERS</p>
+          <h1>Meet characters.<br><span>Make stories.</span></h1>
+          <p>Start a conversation and see where your story goes.</p>
+          <button class="primary" data-view="discover">Explore characters →</button>
+        </div>
+        <div class="section-heading"><h2>Continue your conversations</h2><button class="text-button" data-view="chats">See all</button></div>
+        <div id="recentChats" class="horizontal-cards"></div>
+        <div class="section-heading"><h2>Made for your imagination</h2></div>
+        <div class="feature-grid">
+          <article class="feature"><span>🧠</span><b>Memory Center</b><small>Review and manage saved details</small><button class="text-button" data-view="memory">Open memory</button></article>
+          <article class="feature"><span>📖</span><b>Story Studio</b><small>Build your own fictional worlds</small><button class="text-button" data-view="studio">Open studio</button></article>
+        </div>
+      </section>
+
+      <section id="discover" class="view">
+        <div class="page-title"><p class="eyebrow">DISCOVER</p><h1>Find your character</h1><p class="subtle">Choose a character to begin a fictional conversation.</p></div>
+        <div id="characterGrid" class="character-grid"></div>
+        <div class="panel">
+          <h2>Create a character</h2>
+          <p class="subtle">Generate a fictional identity with a name, personality and backstory.</p>
+          <button class="primary" id="createCharacter">✦ Generate character</button>
+        </div>
+      </section>
+
+      <section id="chat" class="view">
+        <div class="chat-head"><button class="back" data-view="discover">←</button><div id="chatAvatar" class="mini-avatar">A</div><div class="chat-person"><b id="chatName">Aria</b><small>AI character · Fictional</small></div><button class="dots" id="chatOptions">•••</button></div>
+        <div id="messages" class="messages"></div>
+        <form id="chatForm" class="composer"><input id="messageInput" autocomplete="off" placeholder="Write a message…" maxlength="1000"><button class="send" aria-label="Send">➤</button></form>
+        <p class="disclaimer">Demo mode: replies are sample-generated, not connected to a live AI model.</p>
+      </section>
+
+      <section id="chats" class="view">
+        <div class="page-title"><p class="eyebrow">YOUR HISTORY</p><h1>Conversations</h1></div>
+        <div id="allChats" class="list"></div>
+      </section>
+
+      <section id="memory" class="view">
+        <div class="page-title"><p class="eyebrow">PERSONAL CONTEXT</p><h1>Memory Center</h1><p class="subtle">This demo stores sample memories locally in this browser. You control what stays saved.</p></div>
+        <div class="setting-row"><div><b>Automatic memory</b><small>Save useful details you choose to add in this demo</small></div><label class="switch"><input id="autoMemory" type="checkbox" checked><span></span></label></div>
+        <div class="section-heading"><h2>Saved memories</h2><button id="addMemory" class="text-button">+ Add</button></div>
+        <div id="memoryList" class="list"></div>
+        <button id="clearMemories" class="danger-outline">Delete all demo memories</button>
+        <p class="notice">Privacy note: this prototype does not send messages or memories to a server. Data is stored only in this browser's local storage.</p>
+      </section>
+
+      <section id="studio" class="view">
+        <div class="page-title"><p class="eyebrow">CREATE</p><h1>Story Studio</h1><p class="subtle">Sketch an original interactive story.</p></div>
+        <form id="storyForm" class="panel form-panel">
+          <label>Story title<input id="storyTitle" required maxlength="70" placeholder="The Lantern Beyond the Rain"></label>
+          <label>Genre<select id="storyGenre"><option>Fantasy</option><option>Mystery</option><option>Adventure</option><option>Slice of life</option><option>Science fiction</option></select></label>
+          <label>Premise<textarea id="storyPremise" required maxlength="500" placeholder="A quiet town discovers a door that appears only at dusk…"></textarea></label>
+          <button class="primary">Save story idea</button>
+        </form>
+        <div class="section-heading"><h2>Your story ideas</h2></div><div id="storyList" class="list"></div>
+      </section>
+
+      <section id="profile" class="view">
+        <div class="page-title"><p class="eyebrow">PROFILE</p><h1>Settings</h1></div>
+        <div class="panel"><h2>Nova AI demo</h2><p class="subtle">A mobile-first UI prototype for an original AI character and interactive storytelling app.</p><button class="text-button" data-view="memory">Manage memory →</button></div>
+        <div class="notice">AI characters are fictional. This prototype does not provide real AI responses, account login, cloud sync, payments or publishing.</div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav">
+      <button class="nav-item selected" data-view="home"><span>⌂</span>Home</button>
+      <button class="nav-item" data-view="discover"><span>✧</span>Discover</button>
+      <button class="nav-item" data-view="chats"><span>▢</span>Chats</button>
+      <button class="nav-item" data-view="studio"><span>✎</span>Studio</button>
+      <button class="nav-item" data-view="memory"><span>◉</span>Memory</button>
+    </nav>
+  </div>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
